@@ -7,8 +7,8 @@
 <meta property="og:title" content="H&K Commission Rate Confirmation">
 <meta property="og:description" content="Please confirm the commission percentage on each invoice.">
 <style>
-:root{--bg:#FBF8F0;--card:#fff;--fg:#14110C;--mut:#6E6552;--line:#E4D9BC;--gold:#B8892B;--goldbg:#F3ECD6;--head:#14110C;--headfg:#E7C874;--ok:#2F6B3A;--bad:#A23B2A;--chg:#FFF1C9;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#14110C;--card:#1E1A13;--fg:#F1E9D6;--mut:#B3A88E;--line:#3A3326;--gold:#D9AE4E;--goldbg:#2A2418;--head:#0C0A07;--ok:#8FD19A;--bad:#E58A78;--chg:#4A3A12;color-scheme:dark}}
+:root{--bg:#FBF8F0;--card:#fff;--fg:#14110C;--mut:#6E6552;--line:#E4D9BC;--gold:#B8892B;--goldbg:#F3ECD6;--head:#14110C;--headfg:#E7C874;--ok:#2F6B3A;--bad:#A23B2A;--chg:#FFF1C9;--zbg:#FBE9E6;--zbtn:#C0392B;--zline:#8B1A1A;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#14110C;--card:#1E1A13;--fg:#F1E9D6;--mut:#B3A88E;--line:#3A3326;--gold:#D9AE4E;--goldbg:#2A2418;--head:#0C0A07;--ok:#8FD19A;--bad:#E58A78;--chg:#4A3A12;--zbg:#3A1C18;--zbtn:#B5372A;--zline:#E58A78;color-scheme:dark}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.45}
@@ -30,6 +30,8 @@ td{padding:5px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabu
 td.r,th.r{text-align:right}
 tr.chg td{background:var(--chg)}
 tr.small td.n{color:var(--mut)}
+tr.zero td{background:var(--zbg)}
+tr.zero td input{background:var(--zbtn);border:1px solid var(--zline);color:#fff;font-weight:700}
 tfoot td{font-weight:700;background:var(--goldbg);border-bottom:0}
 .tw{overflow-x:auto}
 input[type=number],input[type=text],textarea{font:inherit;font-size:15px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:6px 7px}
@@ -62,7 +64,7 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--card);border:1px
   $('mon').textContent=D.m||'';
   var app=$('app');
   var intro=document.createElement('div');intro.className='card';
-  intro.innerHTML='<p style="margin:0">Dear Ahmed, below is every invoice for each company with the commission percentage we propose. You can change the percentage on any invoice. Rows you change turn yellow. The figures are collected amounts in '+(D.m||'this month')+' (cash basis).</p>';
+  intro.innerHTML='<p style="margin:0">Dear Ahmed, below is every invoice for each company with the commission percentage we propose. You can change the percentage on any invoice. Rows you change turn yellow. Lines at 0% are red. The figures are collected amounts in '+(D.m||'this month')+' (cash basis).</p>';
   app.appendChild(intro);
   var cos=[];
   D.cos.forEach(function(c){
@@ -86,7 +88,7 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--card);border:1px
     function calc(){
       var tot=0,tot0=0,trs=card.querySelectorAll('tbody tr');
       rows.forEach(function(r,i){var cm0=r.cm0;var cm=(Number(r.rate)===r.rate0)?cm0:r2(r.net*(Number(r.rate)||0)/100);tot+=cm;tot0+=cm0;
-        var tr=trs[i];tr.querySelector('.cm').textContent=money(cm);tr.className=(Number(r.rate)!==r.rate0?'chg':'')+(r.net<100?' small':'')});
+        var tr=trs[i];tr.querySelector('.cm').textContent=money(cm);tr.className=(Number(r.rate)===0?'zero':(Number(r.rate)!==r.rate0?'chg':''))+(r.net<100?' small':'')});
       $('tot_'+c.k).textContent=money(r2(tot));$('p_'+c.k).textContent=money(r2(tot0));$('n_'+c.k).textContent=money(r2(tot));co.tot=r2(tot);co.tot0=r2(tot0);
     }
     co.calc=calc;
