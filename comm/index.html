@@ -70,7 +70,7 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--card);border:1px
     // effect table
     var tw=document.createElement('div');tw.className='tw';
     var t='<table><thead><tr><th>If the standard rate is</th><th class="r">Commission</th><th class="r">Difference</th></tr></thead><tbody>';
-    c.eff.forEach(function(e){t+='<tr'+(e.cur?' class="cur"':'')+'><td>'+e.rate+(e.cur?' (proposed)':'')+'</td><td class="r">'+money(e.comm)+'</td><td class="r">'+(e.cur?'-':(e.diff>0?'+':'')+money(e.diff))+'</td></tr>'});
+    c.eff.forEach(function(e){t+='<tr'+(e.cur?' class="cur"':'')+'><td>'+e.rate+(e.cur?' (proposed)':'')+'</td><td class="r">'+money(e.comm)+'</td><td class="r">'+(e.cur?'-':(e.diff>0?'+':'-')+money(Math.abs(e.diff)))+'</td></tr>'});
     tw.innerHTML=t+'</tbody></table>';card.appendChild(tw);
     var st={mode:'ok',std:'',under:'',ex:''};state[c.k]=st;
     var ch=document.createElement('div');ch.className='choice';
