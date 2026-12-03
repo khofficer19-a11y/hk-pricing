@@ -181,7 +181,8 @@ $("wa").addEventListener("click",function(){
   if(!any){status("Please enter at least one price first.",true);return}
   window.open("https://wa.me/16168011314?text="+encodeURIComponent(text()),"_blank");status("WhatsApp opened. Press Send there to finish.")});
 $("clr").addEventListener("click",function(){["cost","t0","t1","t2","t3"].forEach(function(i){$(i).value=""});calc()});
-var q=num(new URLSearchParams(location.search).get("cost")||"");if(q!==null&&q>0)$("cost").value=q.toFixed(2);
+var q=num(new URLSearchParams(location.search).get("cost")||"");if(q!==null&&!new URLSearchParams(location.search).has("v"))q-=10;
+if(q!==null&&q>0)$("cost").value=q.toFixed(2);
 calc();
 })();
 </script>
