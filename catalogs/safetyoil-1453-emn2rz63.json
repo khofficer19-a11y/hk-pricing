@@ -1,0 +1,77 @@
+{
+    "title":  "New item prices",
+    "date":  "12/15/2026",
+    "hero":  "Item Pricing",
+    "items":  [
+                  {
+                      "id":  "15806",
+                      "n":  "Rhino Original Latex Gloves | 14 Mil Powder-Free Blue | 50 Pcs | L",
+                      "u":  "708041999030",
+                      "c":  40,
+                      "m":  "plain",
+                      "inv":  [
+
+                              ]
+                  },
+                  {
+                      "id":  "15807",
+                      "n":  "Rhino Original Latex Gloves | 14 Mil Powder-Free Blue | 50 Pcs | XL",
+                      "u":  "708041999047",
+                      "c":  40,
+                      "m":  "plain",
+                      "inv":  [
+
+                              ]
+                  },
+                  {
+                      "id":  "15808",
+                      "n":  "Nour Maxx Hookah Kit Small | SM-300-29",
+                      "u":  "6952361300296",
+                      "c":  8,
+                      "m":  "plain",
+                      "inv":  [
+
+                              ]
+                  },
+                  {
+                      "id":  "15809",
+                      "n":  "Blunt \u0026 Mild Air Freshener Spray | 1 oz | 50 Ct Display",
+                      "u":  "010227865504",
+                      "c":  42,
+                      "m":  "plain",
+                      "inv":  [
+
+                              ]
+                  },
+                  {
+                      "id":  "15858",
+                      "n":  "Jumbo Butt Bucket Car Ashtray | 12ct",
+                      "u":  "880231456728",
+                      "c":  9,
+                      "m":  "plain",
+                      "inv":  [
+
+                              ]
+                  },
+                  {
+                      "id":  "15859",
+                      "n":  "High-End Car Ashtray | 12ct",
+                      "u":  "018505138951",
+                      "c":  10,
+                      "m":  "plain",
+                      "inv":  [
+
+                              ]
+                  },
+                  {
+                      "id":  "15862",
+                      "n":  "Cookies Handbag",
+                      "u":  "391650081373",
+                      "c":  8,
+                      "m":  "plain",
+                      "inv":  [
+
+                              ]
+                  }
+              ]
+}
